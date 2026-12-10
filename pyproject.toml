@@ -20,8 +20,6 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
 ]
 dynamic = [ "version" ]
 dependencies = [
@@ -82,3 +80,6 @@ lint.ignore = [
 lint.per-file-ignores."__init__.py" = [ "E402", "F401" ]
 lint.per-file-ignores."tests/**" = [ "D" ]
 lint.pydocstyle.convention = "google"
+
+[tool.pyproject-fmt]
+generate_python_version_classifiers = false
