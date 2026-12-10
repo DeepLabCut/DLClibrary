@@ -1,57 +1,50 @@
 [build-system]
+build-backend = "setuptools.build_meta"
 requires = [
   "setuptools>=80",
   "setuptools-scm>=8",
   "wheel",
 ]
-build-backend = "setuptools.build_meta"
 
 [project]
 name = "dlclibrary"
-dynamic = ["version"]
 description = "Lightweight library supporting universal functions for the DeepLabCut ecosystem"
 readme = { file = "README.md", content-type = "text/markdown" }
-authors = [
-  { name = "The DeepLabCut team", email = "admin@deeplabcut.org" }
-]
 license = { text = "GNU Lesser General Public License v3.0" }
+authors = [ { name = "The DeepLabCut team", email = "admin@deeplabcut.org" } ]
 requires-python = ">=3.10"
 classifiers = [
-  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
-  "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
-  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
+dynamic = [ "version" ]
 dependencies = [
-  "huggingface_hub>=0.11.1",
-  "ruamel.yaml>=0.16",
+  "huggingface-hub>=0.11.1",
+  "ruamel-yaml>=0.16",
 ]
-
-[project.urls]
-Homepage = "https://github.com/DeepLabCut/DLClib"
-Repository = "https://github.com/DeepLabCut/DLClib"
+urls.Homepage = "https://github.com/DeepLabCut/DLClib"
+urls.Repository = "https://github.com/DeepLabCut/DLClib"
 
 [tool.setuptools]
 include-package-data = false
-license-files = ["LICENSE", "NOTICE.yml"]
-
-[tool.setuptools.packages.find]
-include = ["dlclibrary*"]
-
-[tool.setuptools.package-data]
-"dlclibrary.dlcmodelzoo" = [
+license-files = [ "LICENSE", "NOTICE.yml" ]
+package-data."dlclibrary.dlcmodelzoo" = [
   "*.yaml",
   "*.json",
   "superanimal_configs/*.yaml",
 ]
+packages.find.include = [ "dlclibrary*" ]
 
 [tool.setuptools_scm]
 
 [tool.ruff]
-# TODO: @C-Achard "py310" once requires-python is ">=3.10" (CI update PR); main still tests 3.9
-target-version = "py39"
+target-version = "py310"
 line-length = 120
 format.docstring-code-format = true
 lint.select = [
