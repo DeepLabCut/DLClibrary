@@ -106,5 +106,3 @@ If you use SuperAnimal, please cite:
   doi     = {10.1038/s41467-024-48792-2}
 }
 ```
-
-

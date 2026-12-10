@@ -1,13 +1,13 @@
 # Backwards compatibility shim only. Consider deprecated.
 import warnings
 
-from . import __version__ as _PACKAGE_VERSION
 from . import VERSION as _PACKAGE_VERSION_ALIAS
+from . import __version__ as _package_version
 
-__all__ = ["__version__", "VERSION"]
+__all__ = ["VERSION", "__version__"]  # noqa: F822
 
 
-def __getattr__(name):
+def __getattr__(name: str) -> str:
     if name == "__version__":
         warnings.warn(
             (
@@ -17,7 +17,7 @@ def __getattr__(name):
             DeprecationWarning,
             stacklevel=2,
         )
-        return _PACKAGE_VERSION
+        return _package_version
 
     if name == "VERSION":
         warnings.warn(
